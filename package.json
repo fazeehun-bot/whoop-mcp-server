@@ -1,0 +1,24 @@
+{
+  "name": "whoop-mcp-server-claude-ios",
+  "version": "1.0.0",
+  "description": "WHOOP MCP Server for Claude iOS - Real-time fitness data integration",
+  "type": "module",
+  "main": "whoop-mcp-server.js",
+  "scripts": {
+    "start": "node whoop-mcp-server.js",
+    "dev": "nodemon whoop-mcp-server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.16.0",
+    "express": "^4.18.2",
+    "node-fetch": "^3.4.0",
+    "dotenv": "^16.3.1",
+    "sqlite3": "^5.1.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
