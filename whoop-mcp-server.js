@@ -618,6 +618,7 @@ app.get("/auth-url", (req, res) => {
 });
 
 // Start server
+// Health check endpoint app.get("/health", (req, res) => { res.json({ status: "ok" }); });
 app.listen(PORT, () => {
   console.log(`🚀 WHOOP MCP Server running on port ${PORT}`);
   console.log(`📱 Ready for Claude iOS integration`);
