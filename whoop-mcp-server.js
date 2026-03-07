@@ -242,6 +242,7 @@ app.get("/auth-url", (req, res) => {
   const params = new URLSearchParams({
     response_type: "code",
     client_id: process.env.WHOOP_CLIENT_ID,
+    client_secret: process.env.WHOOP_CLIENT_SECRET,
     redirect_uri: process.env.WHOOP_REDIRECT_URI,
     scope: "read:recovery read:cycles read:sleep read:workout read:profile",
   });
