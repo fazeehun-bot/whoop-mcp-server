@@ -80,7 +80,7 @@ async function getWhoopAccessToken() {
 async function fetchWhoopData(endpoint) {
   try {
     const accessToken = await getWhoopAccessToken();
-    const response = await fetch(`https://api.whoop.com/developer/v1${endpoint}`, {
+    const response = await fetch(`https://api.prod.whoop.com/developer/v1${endpoint}`, {
       headers: {
         Authorization: `Bearer ${accessToken}`,
       },
@@ -246,7 +246,7 @@ app.get("/auth-url", (req, res) => {
     scope: "read:recovery read:cycles read:sleep read:workout read:profile",
   });
 
-  const authUrl = `https://api.whoop.com/oauth/oauth2/authorize?${params}`;
+  const authUrl = `https://api.prod.whoop.com/oauth/oauth2/authorize?${params}`;
   res.json({ auth_url: authUrl });
 });
 
@@ -260,7 +260,7 @@ app.get("/oauth/callback", async (req, res) => {
 
   try {
     const tokenResponse = await fetch(
-      "https://api.whoop.com/oauth/oauth2/token",
+      "https://api.prod.whoop.com/oauth/oauth2/token",
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -309,7 +309,7 @@ app.post("/exchange-token", async (req, res) => {
 
   try {
     const tokenResponse = await fetch(
-      "https://api.whoop.com/oauth/oauth2/token",
+      "https://api.prod.whoop.com/oauth/oauth2/token",
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
