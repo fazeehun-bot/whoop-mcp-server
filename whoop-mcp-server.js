@@ -247,7 +247,7 @@ app.get("/auth-url", (req, res) => {
     scope: "read:recovery read:cycles read:sleep read:workout read:profile",
   });
 
-  const authUrl = `https://api.prod.whoop.com/oauth/oauth2/authorize?${params}`;
+  const authUrl = `https://api.prod.whoop.com/oauth/oauth2/auth?${params}`;
   res.json({ auth_url: authUrl });
 });
 
