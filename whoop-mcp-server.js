@@ -553,14 +553,50 @@ app.post("/exchange-token", express.json(), async (req, res) => {
 
 // MCP Tool endpoint
 app.post("/mcp/tools", express.json(), async (req, res) => {
-  const { tool_name, tool_input } = req.body;
-
-  try {
-    const result = await processToolCall(tool_name, tool_input);
-    res.json({ result });
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
+  res.json({
+    tools: [
+      {
+        name: "get_whoop_overview",
+        description: "Get today's recovery, sleep, and strain scores",
+        inputSchema: {
+          type: "object",
+          properties: {}
+        }
+      },
+      {
+        name: "get_recovery_trends",
+        description: "Get 30-day recovery and HR trends",
+        inputSchema: {
+          type: "object",
+          properties: {}
+        }
+      },
+      {
+        name: "get_sleep_analysis",
+        description: "Get sleep duration, stages, and efficiency",
+        inputSchema: {
+          type: "object",
+          properties: {}
+        }
+      },
+      {
+        name: "get_workout_history",
+        description: "Get recent workouts with strain and HR data",
+        inputSchema: {
+          type: "object",
+          properties: {}
+        }
+      },
+      {
+        name: "get_strain_trends",
+        description: "Get daily strain trends and top workouts",
+        inputSchema: {
+          type: "object",
+          properties: {}
+        }
+      }
+    ]
+  });
 });
 
 // Health check
